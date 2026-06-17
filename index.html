@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Семейный экспресс</title>
+    <title>Семейный экспресс — фестиваль РЖД</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
     <style>
         * {
@@ -18,39 +18,181 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #0D0A1A;
+            background: #0D0B1A;
             color: #FFFFFF;
             line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== АНИМИРОВАННЫЙ ФОН ===== */
+        .bg-fx {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-fx .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+
+        .bg-fx .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: rgba(123, 91, 255, 0.15);
+            top: -10%;
+            left: -5%;
+            animation-duration: 14s;
+        }
+
+        .bg-fx .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: rgba(74, 158, 255, 0.12);
+            bottom: -10%;
+            right: -5%;
+            animation-duration: 18s;
+            animation-delay: 2s;
+        }
+
+        .bg-fx .orb:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: rgba(245, 166, 35, 0.08);
+            top: 40%;
+            left: 50%;
+            animation-duration: 16s;
+            animation-delay: 4s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.2); }
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 40px;
+            position: relative;
+            z-index: 1;
         }
 
-        /* ============================================
-                   БЛОК 1 — ХИРО (главный)
-                   ============================================ */
-        .block-hero {
-            min-height: 100vh;
+        /* ===== HEADER ===== */
+        .header {
+            padding: 18px 0;
+            background: rgba(13, 11, 26, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-decoration: none;
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF, #F5A623);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            letter-spacing: 0.3px;
+        }
+
+        .header-nav a:hover {
+            color: #7B5BFF;
+        }
+
+        .btn-glow {
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 30px rgba(123, 91, 255, 0.15);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(123, 91, 255, 0.25);
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF);
             display: flex;
             align-items: center;
-            padding: 60px 0;
-            background: #0D0A1A;
-            border-bottom: 4px solid #7B5BFF;
-            position: relative;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #FFFFFF;
         }
 
-        .block-hero::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 0;
-            width: 40%;
-            height: 100%;
-            background: linear-gradient(135deg, transparent 0%, rgba(91, 140, 255, 0.05) 100%);
-            pointer-events: none;
+        .user-info .email {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        /* ===== ХИРО ===== */
+        .hero {
+            padding: 80px 0 60px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
         }
 
         .hero-grid {
@@ -58,21 +200,6 @@
             grid-template-columns: 1fr 1fr;
             gap: 60px;
             align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: #7B5BFF;
-            color: #FFFFFF;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            padding: 6px 20px;
-            border-radius: 4px;
-            margin-bottom: 24px;
         }
 
         .hero h1 {
@@ -83,169 +210,139 @@
             letter-spacing: -2px;
         }
 
-        .hero h1 .blue {
-            color: #5B8CFF;
-        }
-
-        .hero h1 .purple {
-            color: #7B5BFF;
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF, #F5A623);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .hero h1 .white {
             color: #FFFFFF;
         }
 
+        .hero .badge {
+            display: inline-block;
+            background: rgba(123, 91, 255, 0.15);
+            border: 1px solid rgba(123, 91, 255, 0.2);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #7B5BFF;
+            margin-bottom: 20px;
+        }
+
         .hero p {
-            font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.6);
-            max-width: 460px;
-            margin-top: 20px;
-            font-weight: 400;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 480px;
+            margin-top: 16px;
             line-height: 1.8;
         }
 
         .hero p strong {
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
         }
 
         .hero-actions {
-            margin-top: 36px;
+            margin-top: 32px;
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
         }
 
-        .btn-primary {
-            display: inline-block;
-            background: linear-gradient(135deg, #7B5BFF, #5B8CFF);
-            color: #FFFFFF;
-            padding: 16px 44px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(91, 140, 255, 0.3);
-        }
-
-        .btn-outline {
-            display: inline-block;
-            background: transparent;
-            color: #FFFFFF;
-            padding: 16px 44px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border-radius: 6px;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .btn-outline:hover {
-            border-color: #7B5BFF;
-            background: rgba(123, 91, 255, 0.08);
-        }
-
         .hero-stats {
             display: flex;
-            gap: 40px;
+            gap: 48px;
             margin-top: 44px;
             padding-top: 32px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
         }
 
-        .hero-stats-item .number {
+        .hero-stats .num {
             font-family: 'Unbounded', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #5B8CFF;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .hero-stats-item .label {
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.3);
+        .hero-stats .lbl {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.25);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             font-weight: 600;
         }
 
-        /* правая часть — заглушка с цветным блоком */
         .hero-visual {
             display: flex;
             justify-content: center;
-            align-items: center;
-            position: relative;
         }
 
-        .hero-visual .block-color {
+        .hero-visual .box {
             width: 100%;
             max-width: 480px;
             aspect-ratio: 4/3;
-            background: linear-gradient(135deg, #7B5BFF, #5B8CFF);
-            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(123, 91, 255, 0.08), rgba(74, 158, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-family: 'Unbounded', sans-serif;
-            font-size: clamp(2rem, 4vw, 3.5rem);
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.1);
-            letter-spacing: 4px;
+            padding: 40px;
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
 
-        .hero-visual .block-color::after {
-            content: '2026';
+        .hero-visual .box::before {
+            content: '';
             position: absolute;
-            font-size: 8rem;
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.03);
-            bottom: -20px;
-            right: -10px;
-            letter-spacing: -8px;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(123, 91, 255, 0.08), transparent 70%);
         }
 
-        .hero-visual .block-color .inner-text {
+        .hero-visual .box .big-icon {
+            font-size: 4rem;
             position: relative;
             z-index: 1;
-            color: rgba(255, 255, 255, 0.15);
-            font-size: clamp(1.2rem, 2vw, 2rem);
-            text-transform: uppercase;
-            letter-spacing: 6px;
         }
 
-        /* ============================================
-                   БЛОК 2 — О ФЕСТИВАЛЕ
-                   ============================================ */
-        .block-about {
+        .hero-visual .box h3 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #7B5BFF, #F5A623);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-visual .box p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        section {
             padding: 80px 0;
-            background: #110D24;
-            border-bottom: 4px solid #5B8CFF;
         }
 
-        .block-about .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .block-label {
+        .section-label {
             display: inline-block;
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -253,7 +350,7 @@
             margin-bottom: 12px;
         }
 
-        .block-title {
+        .section-title {
             font-family: 'Unbounded', sans-serif;
             font-size: clamp(2rem, 4vw, 3.2rem);
             font-weight: 800;
@@ -261,281 +358,365 @@
             letter-spacing: -1px;
         }
 
-        .block-title .blue {
-            color: #5B8CFF;
-        }
-        .block-title .purple {
-            color: #7B5BFF;
-        }
-
-        .block-text {
-            color: rgba(255, 255, 255, 0.55);
-            font-size: 1.05rem;
-            line-height: 1.9;
-            margin-top: 16px;
-            max-width: 500px;
-        }
-
-        .block-text strong {
-            color: rgba(255, 255, 255, 0.85);
-            font-weight: 600;
-        }
-
-        .about-cards {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .about-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
-            padding: 24px 20px;
-            transition: 0.3s ease;
-        }
-
-        .about-card:hover {
-            border-color: rgba(123, 91, 255, 0.3);
-            background: rgba(123, 91, 255, 0.04);
-        }
-
-        .about-card .num {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #7B5BFF, #5B8CFF);
+        .section-title .gradient {
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF, #F5A623);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .about-card .lbl {
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.3);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            margin-top: 4px;
-        }
-
-        .about-card p {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.35);
-            margin-top: 8px;
-        }
-
-        /* ============================================
-                   БЛОК 3 — ЭТАПЫ
-                   ============================================ */
-        .block-stages {
-            padding: 80px 0;
-            background: #0D0A1A;
-            border-bottom: 4px solid #7B5BFF;
-        }
-
-        .block-stages .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            margin-top: 48px;
-        }
-
-        .stage-item {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
-            padding: 32px 24px;
-            transition: 0.3s ease;
-            position: relative;
-        }
-
-        .stage-item:hover {
-            border-color: rgba(91, 140, 255, 0.3);
-            transform: translateY(-4px);
-            background: rgba(91, 140, 255, 0.04);
-        }
-
-        .stage-item .step {
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: rgba(123, 91, 255, 0.5);
-            margin-bottom: 12px;
-        }
-
-        .stage-item .icon {
-            font-size: 2.2rem;
-            display: block;
-            margin-bottom: 12px;
-            opacity: 0.7;
-        }
-
-        .stage-item h4 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
+        .section-title .white {
             color: #FFFFFF;
-            margin-bottom: 4px;
         }
 
-        .stage-item .who {
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #5B8CFF;
-            margin-bottom: 8px;
+        .section-desc {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin-top: 12px;
         }
 
-        .stage-item p {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.35);
-            line-height: 1.6;
+        /* ===== КАРТОЧКИ ===== */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
         }
 
-        /* ============================================
-                   БЛОК 4 — ИНФО
-                   ============================================ */
-        .block-info {
-            padding: 80px 0;
-            background: #110D24;
-            border-bottom: 4px solid #5B8CFF;
-        }
-
-        .block-info .grid-4 {
+        .grid-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
             margin-top: 40px;
         }
 
-        .info-item {
+        .card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 28px 20px;
-            transition: 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: 0.4s ease;
+            backdrop-filter: blur(4px);
         }
 
-        .info-item:hover {
+        .card:hover {
             border-color: rgba(123, 91, 255, 0.2);
+            transform: translateY(-6px);
+            background: rgba(123, 91, 255, 0.03);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
         }
 
-        .info-item .tag {
+        .card .icon {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .card h4 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.6;
+        }
+
+        .card .tag {
             font-size: 0.55rem;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: #7B5BFF;
+            display: block;
+            margin-bottom: 4px;
         }
 
-        .info-item h4 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 1rem;
+        .card .badge-status {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.65rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #4A9EFF;
+        }
+
+        /* ===== ЭТАПЫ ===== */
+        .stage-locked {
+            opacity: 0.3;
+            pointer-events: none;
+            filter: grayscale(0.5);
+        }
+
+        .btn-stage {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF);
             color: #FFFFFF;
-            margin: 6px 0 4px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
         }
 
-        .info-item p {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.3);
-            line-height: 1.6;
+        .btn-stage:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(123, 91, 255, 0.25);
         }
 
-        /* ============================================
-                   БЛОК 5 — CTA
-                   ============================================ */
-        .block-cta {
-            padding: 80px 0;
-            background: #0D0A1A;
+        .btn-stage:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
         }
 
-        .block-cta .cta-inner {
-            background: linear-gradient(135deg, rgba(123, 91, 255, 0.08), rgba(91, 140, 255, 0.05));
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 12px;
-            padding: 60px 50px;
-            text-align: center;
+        .btn-stage.completed {
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
         }
 
-        .block-cta h2 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: clamp(2rem, 3.5vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -1px;
+        /* ===== СТАТУС-БАННЕР ===== */
+        .status-banner {
+            background: linear-gradient(135deg, rgba(123, 91, 255, 0.08), rgba(74, 158, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 24px 32px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 40px;
         }
 
-        .block-cta h2 .blue {
-            color: #5B8CFF;
+        .status-banner .left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
-        .block-cta h2 .purple {
+
+        .status-banner .badge {
+            background: rgba(123, 91, 255, 0.15);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             color: #7B5BFF;
         }
 
-        .block-cta p {
+        .status-banner .progress {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .status-banner .progress span {
+            color: #F5A623;
+        }
+
+        /* ===== МОДАЛКА ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #141028;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 48px 40px;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal .close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .modal .close:hover {
+            color: #FFFFFF;
+        }
+
+        .modal h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .modal .sub {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        .modal .form-group {
+            margin-bottom: 20px;
+        }
+
+        .modal .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
             color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #FFFFFF;
+            transition: 0.3s;
+        }
+
+        .modal .form-group input:focus {
+            outline: none;
+            border-color: #7B5BFF;
+            background: rgba(123, 91, 255, 0.04);
+        }
+
+        .modal .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #7B5BFF, #4A9EFF);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(123, 91, 255, 0.2);
+        }
+
+        .modal .error {
+            color: #FF6B6B;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .modal .error.show {
+            display: block;
+        }
+
+        .modal .success {
+            color: #2ECC71;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .modal .success.show {
+            display: block;
+        }
+
+        /* ===== CTA БЛОК ===== */
+        .cta-block {
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .cta-block h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+        }
+
+        .cta-block p {
+            color: rgba(255, 255, 255, 0.3);
             max-width: 480px;
-            margin: 16px auto 36px;
+            margin: 12px auto 32px;
             font-size: 1.05rem;
         }
 
-        .block-cta .note {
-            margin-top: 20px;
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.15);
+        .cta-block .note {
+            margin-top: 16px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.12);
             text-transform: uppercase;
             letter-spacing: 2px;
         }
 
-        /* ============================================
-                   FOOTER
-                   ============================================ */
+        /* ===== FOOTER ===== */
         .footer {
             padding: 40px 0 30px;
-            background: #0D0A1A;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
             text-align: center;
             font-size: 0.8rem;
             color: rgba(255, 255, 255, 0.12);
-            letter-spacing: 0.5px;
         }
 
         .footer .logo {
             font-family: 'Unbounded', sans-serif;
             font-weight: 800;
             font-size: 1rem;
-            color: rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #7B5BFF, #F5A623);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 4px;
         }
 
-        /* ============================================
-                   АДАПТИВ
-                   ============================================ */
+        /* ===== АДАПТИВ ===== */
         @media (max-width: 992px) {
             .hero-grid {
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
-
-            .block-about .grid-2 {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .block-stages .grid-4 {
+            .grid-4 {
                 grid-template-columns: 1fr 1fr;
             }
-
-            .block-info .grid-4 {
+            .grid-3 {
                 grid-template-columns: 1fr 1fr;
             }
-
-            .hero-visual .block-color {
-                max-width: 100%;
-                aspect-ratio: 16/9;
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
             }
         }
 
@@ -543,219 +724,230 @@
             .container {
                 padding: 0 20px;
             }
-
-            .block-stages .grid-4 {
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .header-nav {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .grid-4 {
                 grid-template-columns: 1fr;
             }
-
-            .block-info .grid-4 {
+            .grid-3 {
                 grid-template-columns: 1fr;
             }
-
             .hero-stats {
                 flex-direction: column;
-                gap: 16px;
+                gap: 12px;
             }
-
-            .hero-actions {
+            .modal {
+                padding: 32px 24px;
+            }
+            .status-banner {
                 flex-direction: column;
+                align-items: flex-start;
             }
-
-            .btn-primary,
-            .btn-outline {
-                text-align: center;
-                justify-content: center;
-                width: 100%;
-            }
-
-            .block-cta .cta-inner {
-                padding: 40px 24px;
-            }
-
-            .about-cards {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .about-cards {
-                grid-template-columns: 1fr;
+            .hero-visual .box {
+                padding: 24px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==========================================
-    БЛОК 1 — ХИРО
-    ========================================== -->
-    <section class="block-hero">
+    <!-- ===== ФОН ===== -->
+    <div class="bg-fx">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">Семейный экспресс</a>
+            <nav class="header-nav" id="mainNav">
+                <a href="#about">О фестивале</a>
+                <a href="#stages">Этапы</a>
+                <a href="#info">Инфо</a>
+                <button class="btn-glow" id="loginBtn" onclick="openModal()">Войти</button>
+                <div class="user-info" id="userInfo">
+                    <div class="avatar" id="userAvatar">А</div>
+                    <span class="email" id="userEmail">user@mail.ru</span>
+                    <button class="btn-logout" onclick="logout()">Выйти</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== МОДАЛКА ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="close" onclick="closeModal()">×</button>
+            <h2>Добро пожаловать!</h2>
+            <p class="sub">Зарегистрируйтесь, чтобы пройти отбор</p>
+            <form id="regForm" onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="ivan@rzhd.ru" required />
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 6 символов" required minlength="6" />
+                </div>
+                <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                <div class="error" id="formError">Такой пользователь уже существует</div>
+                <div class="success" id="formSuccess">Регистрация успешна! 🎉</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="about">
         <div class="container">
             <div class="hero-grid">
-                <div class="hero">
-                    <div class="hero-badge">РЖД · 2026</div>
+                <div>
+                    <div class="badge">РЖД · Лето 2026</div>
                     <h1>
-                        <span class="blue">Семейный</span><br />
-                        <span class="purple">экспресс</span>
+                        <span class="white">Семейный</span><br />
+                        <span class="gradient">экспресс</span>
                     </h1>
                     <p>
-                        <strong>Приглашение</strong> для семей работников РЖД<br />
-                        с детьми 14–17 лет. 4 дня в «Солнечном Бору-2».
+                        <strong>Приглашение</strong> для семей работников РЖД с детьми 14–17 лет.<br />
+                        4 дня в «Солнечном Бору-2». Август 2026.
                     </p>
                     <div class="hero-actions">
-                        <a href="#" class="btn-primary">Узнать больше</a>
-                        <a href="#" class="btn-outline">Условия</a>
+                        <button class="btn-glow" onclick="document.getElementById('stages').scrollIntoView({behavior:'smooth'})">
+                            Участвовать
+                        </button>
                     </div>
                     <div class="hero-stats">
-                        <div class="hero-stats-item">
-                            <div class="number">50</div>
-                            <div class="label">Семей</div>
-                        </div>
-                        <div class="hero-stats-item">
-                            <div class="number">2</div>
-                            <div class="label">Смены</div>
-                        </div>
-                        <div class="hero-stats-item">
-                            <div class="number">10</div>
-                            <div class="label">Дней на отбор</div>
-                        </div>
+                        <div><div class="num">50</div><div class="lbl">Семей</div></div>
+                        <div><div class="num">2</div><div class="lbl">Смены</div></div>
+                        <div><div class="num">10</div><div class="lbl">Дней на отбор</div></div>
                     </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="block-color">
-                        <span class="inner-text">Семейный<br />экспресс</span>
+                    <div class="box">
+                        <span class="big-icon">🚂</span>
+                        <h3>Семейный экспресс</h3>
+                        <p>4 дня · Солнечный Бор-2 · Август 2026</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================
-    БЛОК 2 — О ФЕСТИВАЛЕ
-    ========================================== -->
-    <section class="block-about">
+    <!-- ===== О ФЕСТИВАЛЕ ===== -->
+    <section>
         <div class="container">
-            <div class="grid-2">
-                <div>
-                    <span class="block-label">О проекте</span>
-                    <h2 class="block-title">
-                        <span class="blue">Дорога</span><br />
-                        <span class="purple">объединяет</span>
-                    </h2>
-                    <p class="block-text">
-                        <strong>«Семейный экспресс»</strong> — фестиваль, где железная дорога
-                        соединяет поколения. 4 дня на базе отдыха: мастер-классы,
-                        квесты, спорт, творчество и вечера у костра.
-                    </p>
-                    <p class="block-text" style="margin-top:12px;">
-                        Организатор — <strong>РЖД</strong> и партнёры.
-                        Участие <strong>бесплатное</strong>.
-                    </p>
-                </div>
-                <div>
-                    <div class="about-cards">
-                        <div class="about-card">
-                            <div class="num">50</div>
-                            <div class="lbl">Семей</div>
-                            <p>Победителей отбора</p>
-                        </div>
-                        <div class="about-card">
-                            <div class="num">2</div>
-                            <div class="lbl">Смены</div>
-                            <p>По 25 семей в каждой</p>
-                        </div>
-                        <div class="about-card">
-                            <div class="num">10</div>
-                            <div class="lbl">Дней</div>
-                            <p>На прохождение квеста</p>
-                        </div>
-                        <div class="about-card">
-                            <div class="num">4</div>
-                            <div class="lbl">Этапа</div>
-                            <p>Транспортных заданий</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================
-    БЛОК 3 — ЭТАПЫ
-    ========================================== -->
-    <section class="block-stages">
-        <div class="container">
-            <span class="block-label">Отбор</span>
-            <h2 class="block-title">
-                <span class="blue">4 этапа</span><br />
-                <span class="purple">транспортного квеста</span>
+            <span class="section-label">О проекте</span>
+            <h2 class="section-title">
+                <span class="white">Дорога</span> <span class="gradient">объединяет</span>
             </h2>
-            <p style="color: rgba(255,255,255,0.4); max-width:500px; margin-top:12px;">
-                Проходите всей семьёй. Каждое задание — новый вызов.
+            <p class="section-desc">
+                «Семейный экспресс» — фестиваль, где железная дорога соединяет поколения.
+                Мастер-классы, квесты, спорт, творчество и вечера у костра.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">🏕️</span>
+                    <h4>4 дня на базе</h4>
+                    <p>Проживание, питание, развлечения — всё включено</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🎯</span>
+                    <h4>Квест-отбор</h4>
+                    <p>4 этапа с разными заданиями для всей семьи</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🎁</span>
+                    <h4>Бесплатное участие</h4>
+                    <p>Организатор — РЖД и партнёры</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ЭТАПЫ ===== -->
+    <section style="background:rgba(255,255,255,0.01);" id="stages">
+        <div class="container">
+            <span class="section-label">Отбор</span>
+            <h2 class="section-title">
+                <span class="gradient">4 этапа</span> <span class="white">транспортного квеста</span>
+            </h2>
+            <p class="section-desc">
+                Проходите всей семьёй. После регистрации все этапы станут доступны.
             </p>
 
-            <div class="grid-4">
-                <div class="stage-item">
-                    <div class="step">Этап 01</div>
-                    <span class="icon">✈</span>
+            <div class="grid-4" id="stagesContainer">
+                <div class="card stage-item" data-stage="1">
+                    <span class="icon">✈️</span>
                     <h4>Взлётная полоса</h4>
-                    <div class="who">Дети 14–17 лет</div>
+                    <span class="tag">Дети 14–17 лет</span>
                     <p>10 вопросов на логику и эрудицию</p>
+                    <button class="btn-stage" onclick="openStage(1)">Начать этап</button>
                 </div>
-                <div class="stage-item">
-                    <div class="step">Этап 02</div>
-                    <span class="icon">⛴</span>
+                <div class="card stage-item" data-stage="2">
+                    <span class="icon">⛴️</span>
                     <h4>Капитанский мостик</h4>
-                    <div class="who">Вся семья</div>
+                    <span class="tag">Вся семья</span>
                     <p>Видеовизитка «Почему именно мы?»</p>
+                    <button class="btn-stage" onclick="openStage(2)">Начать этап</button>
                 </div>
-                <div class="stage-item">
-                    <div class="step">Этап 03</div>
+                <div class="card stage-item" data-stage="3">
                     <span class="icon">🚂</span>
                     <h4>Машинист</h4>
-                    <div class="who">Родители + дети</div>
+                    <span class="tag">Родители + дети</span>
                     <p>Эссе и фото о связи семьи и дороги</p>
+                    <button class="btn-stage" onclick="openStage(3)">Начать этап</button>
                 </div>
-                <div class="stage-item">
-                    <div class="step">Этап 04</div>
+                <div class="card stage-item" data-stage="4">
                     <span class="icon">🚀</span>
                     <h4>Миссия выполнима</h4>
-                    <div class="who">Дети</div>
+                    <span class="tag">Дети</span>
                     <p>Девиз семьи + творческий коллаж</p>
+                    <button class="btn-stage" onclick="openStage(4)">Начать этап</button>
                 </div>
+            </div>
+
+            <div class="status-banner" id="statusBanner">
+                <div class="left">
+                    <span class="badge">Статус</span>
+                    <span id="statusText">Вы не зарегистрированы</span>
+                </div>
+                <div class="progress">Прогресс: <span id="progressText">0 / 4</span></div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================
-    БЛОК 4 — ИНФО
-    ========================================== -->
-    <section class="block-info">
+    <!-- ===== ИНФО ===== -->
+    <section id="info">
         <div class="container">
-            <span class="block-label">Важно знать</span>
-            <h2 class="block-title">
-                <span class="blue">Ключевые</span><br />
-                <span class="purple">моменты</span>
+            <span class="section-label">Важно знать</span>
+            <h2 class="section-title">
+                <span class="white">Ключевые</span> <span class="gradient">моменты</span>
             </h2>
-
             <div class="grid-4">
-                <div class="info-item">
-                    <div class="tag">Участники</div>
+                <div class="card">
+                    <span class="tag">Участники</span>
                     <h4>Семьи РЖД</h4>
                     <p>Дети 14–17 лет + родители. Бабушки и дедушки — тоже с нами</p>
                 </div>
-                <div class="info-item">
-                    <div class="tag">Дедлайн</div>
+                <div class="card">
+                    <span class="tag">Дедлайн</span>
                     <h4>10 дней</h4>
-                    <p>Всего 10 дней на прохождение всех этапов квеста</p>
+                    <p>Всего 10 дней на прохождение всех этапов</p>
                 </div>
-                <div class="info-item">
-                    <div class="tag">Программа</div>
+                <div class="card">
+                    <span class="tag">Программа</span>
                     <h4>Насыщенная</h4>
-                    <p>Проживание, питание, мастер-классы, подарки и море впечатлений</p>
+                    <p>Проживание, питание, мастер-классы, подарки</p>
                 </div>
-                <div class="info-item">
-                    <div class="tag">Смены</div>
+                <div class="card">
+                    <span class="tag">Смены</span>
                     <h4>2 потока</h4>
                     <p>25 семей в первой смене, 25 — во второй</p>
                 </div>
@@ -763,34 +955,28 @@
         </div>
     </section>
 
-    <!-- ==========================================
-    БЛОК 5 — CTA
-    ========================================== -->
-    <section class="block-cta">
+    <!-- ===== CTA ===== -->
+    <section>
         <div class="container">
-            <div class="cta-inner">
+            <div class="cta-block">
                 <h2>
-                    <span class="blue">Готовы</span><br />
-                    <span class="purple">к вызову?</span>
+                    <span class="white">Готовы</span> <span class="gradient">к вызову?</span>
                 </h2>
-                <p>
-                    Заполняйте анкету на официальном сайте<br />
-                    и начинайте квест уже сегодня.
-                </p>
-                <a href="#" class="btn-primary">Перейти на сайт</a>
+                <p>Зарегистрируйтесь и начните проходить этапы прямо сейчас!</p>
+                <button class="btn-glow" style="padding:16px 48px;font-size:1.05rem;" onclick="openModal()">
+                    Зарегистрироваться
+                </button>
                 <div class="note">Осталось всего 50 мест</div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================
-    FOOTER
-    ========================================== -->
+    <!-- ===== FOOTER ===== -->
     <footer class="footer">
         <div class="container">
             <div class="logo">Семейный экспресс · РЖД</div>
             <p>Официальный фестиваль для семей работников РЖД</p>
-            <p style="margin-top:6px; opacity:0.4;">© 2026 · Все права защищены</p>
+            <p style="margin-top:6px;opacity:0.4;">© 2026 · Все права защищены</p>
         </div>
     </footer>
 
@@ -798,12 +984,174 @@
     SCRIPT
     ========================================== -->
     <script>
-        document.querySelectorAll('.btn-primary, .btn-outline').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                alert('Переход на основной сайт с анкетой');
+        // ===== СОСТОЯНИЕ =====
+        let currentUser = null;
+        let stagesProgress = {};
+
+        // ===== ЗАГРУЗКА =====
+        function loadData() {
+            const saved = localStorage.getItem('familyExpressData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                currentUser = data.user || null;
+                stagesProgress = data.progress || {};
+            }
+            updateUI();
+        }
+
+        function saveData() {
+            localStorage.setItem('familyExpressData', JSON.stringify({
+                user: currentUser,
+                progress: stagesProgress
+            }));
+        }
+
+        // ===== РЕГИСТРАЦИЯ =====
+        function register(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            const errorEl = document.getElementById('formError');
+            const successEl = document.getElementById('formSuccess');
+
+            errorEl.classList.remove('show');
+            successEl.classList.remove('show');
+
+            if (!email || !password || password.length < 6) {
+                errorEl.textContent = 'Введите корректный email и пароль (мин. 6 символов)';
+                errorEl.classList.add('show');
+                return;
+            }
+
+            if (currentUser && currentUser.email === email) {
+                errorEl.textContent = 'Вы уже зарегистрированы!';
+                errorEl.classList.add('show');
+                return;
+            }
+
+            currentUser = { email, password };
+            stagesProgress = { 1: false, 2: false, 3: false, 4: false };
+            saveData();
+            updateUI();
+
+            successEl.textContent = 'Регистрация успешна! Добро пожаловать! 🎉';
+            successEl.classList.add('show');
+
+            setTimeout(() => {
+                closeModal();
+                updateUI();
+            }, 1500);
+        }
+
+        // ===== ВЫХОД =====
+        function logout() {
+            currentUser = null;
+            stagesProgress = {};
+            saveData();
+            updateUI();
+        }
+
+        // ===== ЭТАПЫ =====
+        function openStage(stage) {
+            if (!currentUser) {
+                alert('Сначала зарегистрируйтесь!');
+                openModal();
+                return;
+            }
+
+            if (stagesProgress[stage]) {
+                alert(`✅ Этап ${stage} уже пройден!`);
+                return;
+            }
+
+            if (confirm(`Вы уверены, что хотите пройти этап ${stage}?`)) {
+                stagesProgress[stage] = true;
+                saveData();
+                updateUI();
+                alert(`🎉 Поздравляем! Этап ${stage} пройден!`);
+            }
+        }
+
+        // ===== ОБНОВЛЕНИЕ UI =====
+        function updateUI() {
+            const isAuth = !!currentUser;
+
+            const loginBtn = document.getElementById('loginBtn');
+            const userInfo = document.getElementById('userInfo');
+            const userEmail = document.getElementById('userEmail');
+            const userAvatar = document.getElementById('userAvatar');
+
+            if (isAuth) {
+                loginBtn.style.display = 'none';
+                userInfo.style.display = 'flex';
+                userEmail.textContent = currentUser.email;
+                userAvatar.textContent = currentUser.email.charAt(0).toUpperCase();
+            } else {
+                loginBtn.style.display = 'block';
+                userInfo.style.display = 'none';
+            }
+
+            const stages = document.querySelectorAll('.stage-item');
+            stages.forEach((el, index) => {
+                const stageNum = index + 1;
+                const btn = el.querySelector('.btn-stage');
+
+                if (isAuth) {
+                    el.classList.remove('stage-locked');
+                    if (stagesProgress[stageNum]) {
+                        btn.textContent = '✅ Пройден';
+                        btn.classList.add('completed');
+                        btn.disabled = true;
+                    } else {
+                        btn.textContent = 'Начать этап';
+                        btn.classList.remove('completed');
+                        btn.disabled = false;
+                    }
+                } else {
+                    el.classList.add('stage-locked');
+                    btn.textContent = '🔒 Зарегистрируйтесь';
+                    btn.disabled = true;
+                }
             });
+
+            const banner = document.getElementById('statusBanner');
+            const statusText = document.getElementById('statusText');
+            const progressText = document.getElementById('progressText');
+
+            if (isAuth) {
+                banner.style.display = 'flex';
+                const completed = Object.values(stagesProgress).filter(v => v === true).length;
+                statusText.textContent = `Вы зарегистрированы как ${currentUser.email}`;
+                progressText.textContent = `${completed} / 4`;
+
+                if (completed === 4) {
+                    statusText.textContent = '🎉 Поздравляем! Вы прошли все этапы!';
+                    progressText.textContent = '✅ Все этапы пройдены!';
+                }
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        // ===== МОДАЛКА =====
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('formError').classList.remove('show');
+            document.getElementById('formSuccess').classList.remove('show');
+            document.getElementById('regForm').reset();
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
         });
+
+        // ===== ЗАПУСК =====
+        loadData();
     </script>
 
 </body>
